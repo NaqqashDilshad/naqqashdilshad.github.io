@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dr. Naqqash Dilshad — Assistant Professor, Sejong University</title>
+<meta name="description" content="Dr. Naqqash Dilshad — Assistant Professor, Department of Computer Science & Engineering, Sejong University, Seoul. Computer vision & deep learning for fire detection, precision agriculture, intelligent drones, and edge AI."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ════════ RESET & TOKENS ════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#f5f7fb;--paper-tint:#eef2f9;--surface:#ffffff;
+  --ink:#101728;--ink2:#33405b;--muted:#646e85;--muted2:#97a0b5;
+  --line:rgba(16,23,40,.10);--line-soft:rgba(16,23,40,.06);
+  --blue:#1f49d6;--blue-bright:#3a6cff;--blue-soft:#e9eefc;--indigo:#4f46e5;
+  --gold:#a9772a;--gold-bright:#caa24e;--gold-soft:#f8f0dc;
+  --emerald:#0f7a52;--emerald-soft:#e1f3ea;--rose:#bd2f48;--rose-soft:#fbe7eb;
+  --violet:#6d3bd4;--violet-soft:#f0e9fc;--cyan:#0e7490;
+  --navy:#0a1124;--navy2:#101a35;
+  --shadow-xs:0 1px 2px rgba(16,24,40,.05);
+  --shadow-sm:0 2px 6px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);
+  --shadow:0 14px 36px -18px rgba(16,24,40,.30);
+  --shadow-lg:0 32px 70px -28px rgba(16,24,40,.40);
+  --r:18px;--r2:13px;--r3:999px;--maxw:1180px;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;font-size:16px;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink2);font-family:var(--sans);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none;transition:color .2s}
+a:hover{color:var(--blue-bright)}
+img{display:block;max-width:100%}
+::selection{background:rgba(31,73,214,.16)}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1200px 600px at 80% -10%,rgba(58,108,255,.07),transparent 60%),radial-gradient(1000px 500px at 0% 0%,rgba(169,119,42,.05),transparent 55%)}
+
+/* ════════ PROGRESS + NAV ════════ */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,var(--blue),var(--blue-bright),var(--gold-bright));transition:width .08s linear}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,44px);background:rgba(245,247,251,.72);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s,background .3s}
+nav.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 30px -22px rgba(16,24,40,.5);background:rgba(247,249,252,.85)}
+.nav-brand{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ink);display:flex;align-items:center;gap:9px}
+.nav-brand .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--gold-bright));box-shadow:0 0 0 4px rgba(31,73,214,.10)}
+.nav-brand .pre{color:var(--muted);font-weight:500}
+.nav-links{display:flex;gap:2px;list-style:none;align-items:center}
+.nav-links a{font-size:.82rem;font-weight:500;color:var(--muted);padding:8px 12px;border-radius:var(--r3);transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:var(--blue);background:var(--blue-soft)}
+.nav-cta{margin-left:6px;display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;color:#fff !important;padding:9px 15px;border-radius:var(--r3);background:linear-gradient(135deg,var(--blue),var(--indigo));box-shadow:0 8px 20px -8px rgba(31,73,214,.6);transition:transform .2s,box-shadow .2s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 12px 26px -8px rgba(31,73,214,.7)}
+.nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:40px;height:40px;cursor:pointer;color:var(--ink)}
+
+/* ════════ LAYOUT ════════ */
+.sec{position:relative;z-index:1;padding:clamp(60px,8vw,96px) clamp(18px,4vw,44px)}
+.sec--tint{background:linear-gradient(180deg,var(--paper),var(--paper-tint) 50%,var(--paper))}
+.wrap{max-width:var(--maxw);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.74rem;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
+.eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--gold-bright))}
+.sec-title{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.12;letter-spacing:-.5px;margin-bottom:16px}
+.sec-sub{font-size:1rem;color:var(--muted);max-width:640px;line-height:1.7;margin-bottom:48px}
+
+/* ════════ HERO ════════ */
+.hero{position:relative;z-index:1;padding:clamp(118px,15vh,158px) clamp(18px,4vw,44px) clamp(40px,6vw,60px);overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.9;pointer-events:none}
+.hero::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 520px at 28% 42%,rgba(245,247,251,.92),rgba(245,247,251,.25) 70%,transparent)}
+.hero-inner{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(36px,6vw,80px);align-items:center}
+.h-pill{display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r3);padding:7px 15px 7px 11px;font-size:.78rem;font-weight:600;color:var(--ink2);box-shadow:var(--shadow-xs);margin-bottom:22px}
+.h-pill .live{width:7px;height:7px;border-radius:50%;background:var(--emerald);animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(15,122,82,.45)}70%{box-shadow:0 0 0 7px rgba(15,122,82,0)}100%{box-shadow:0 0 0 0 rgba(15,122,82,0)}}
+.hero-name{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.03;letter-spacing:-1.5px;margin-bottom:12px}
+.hero-name .grad{background:linear-gradient(115deg,var(--blue) 10%,var(--indigo) 55%,var(--gold) 110%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-role{font-size:1.12rem;color:var(--ink);font-weight:600;margin-bottom:6px}
+.hero-role .sep{color:var(--gold);font-weight:700;margin:0 4px}
+.hero-dept{font-size:.95rem;color:var(--muted);margin-bottom:22px;max-width:500px;line-height:1.6}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.hb{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:var(--r3);font-size:.78rem;font-weight:600;background:var(--surface);border:1px solid var(--line);color:var(--ink2);box-shadow:var(--shadow-xs);transition:transform .2s,border-color .2s}
+.hb:hover{transform:translateY(-2px);border-color:rgba(31,73,214,.35)}
+.hb i{width:7px;height:7px;border-radius:2px;display:inline-block}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:12px;font-size:.88rem;font-weight:600;cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .2s,background .2s,border-color .2s;will-change:transform}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--indigo));color:#fff;box-shadow:0 14px 30px -12px rgba(31,73,214,.7)}
+.btn-primary:hover{color:#fff;box-shadow:0 20px 40px -14px rgba(31,73,214,.8)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink);box-shadow:var(--shadow-xs)}
+.btn-ghost:hover{border-color:rgba(31,73,214,.4);color:var(--blue);transform:translateY(-2px)}
+.hero-photo{position:relative;display:flex;justify-content:center;align-items:center}
+.photo-stack{position:relative;width:min(340px,82vw);aspect-ratio:1/1.1}
+.photo-bg1{position:absolute;inset:16px -16px -16px 16px;border-radius:26px;background:linear-gradient(135deg,var(--blue-soft),rgba(58,108,255,.10));border:1px solid var(--line)}
+.photo-bg2{position:absolute;inset:-14px 18px 22px -18px;border-radius:26px;background:linear-gradient(135deg,var(--gold-soft),rgba(202,162,78,.10));border:1px solid var(--line)}
+.photo-frame{position:absolute;inset:0;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);background:linear-gradient(180deg,#fff,#eef1f6)}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center 12%}
+.photo-chip{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow)}
+.photo-chip .big{font-family:var(--serif);font-weight:600;font-size:1.2rem;color:var(--ink);line-height:1}
+.photo-chip .lbl{font-size:.64rem;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+.chip-cite{left:-24px;bottom:36px;animation:float1 6s ease-in-out infinite}
+.chip-h{right:-18px;top:42px;animation:float2 7s ease-in-out infinite}
+.chip-ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex-shrink:0}
+@keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ════════ STATS ════════ */
+.stats{margin-top:clamp(42px,7vw,68px)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.stat::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--blue),var(--indigo));opacity:0;transition:opacity .3s}
+.stat:nth-child(2)::before{background:linear-gradient(180deg,var(--gold),var(--gold-bright))}
+.stat:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(31,73,214,.25)}
+.stat:hover::before{opacity:1}
+.stat-num{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,4.2vw,3rem);line-height:1;color:var(--ink);letter-spacing:-1px;margin-bottom:8px}
+.stat:nth-child(2) .stat-num{color:var(--gold)}
+.stat-label{font-size:.86rem;font-weight:600;color:var(--ink2);margin-bottom:3px}
+.stat-sub{font-size:.74rem;color:var(--muted);line-height:1.5}
+
+/* ════════ ABOUT / TIMELINE ════════ */
+.about-grid{display:block;max-width:920px}
+.prose p{font-size:1.03rem;color:var(--ink2);margin-bottom:18px;line-height:1.85}
+.prose p:first-of-type{font-size:1.14rem;color:var(--ink);line-height:1.7}
+.prose strong{color:var(--ink);font-weight:600}
+.prose .hl{color:var(--blue);font-weight:600}
+.tl-title{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--ink);margin:36px 0 18px;display:flex;align-items:center;gap:10px}
+.tl-title svg{width:20px;height:20px;color:var(--blue)}
+.tl-title:first-child{margin-top:0}
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--blue),var(--gold-bright) 90%,transparent)}
+.tl-item{position:relative;padding-bottom:26px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-28px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--blue);box-shadow:0 0 0 4px var(--paper)}
+.tl-item.exp::before{border-color:var(--gold)}
+.tl-date{font-family:var(--mono);font-size:.74rem;font-weight:600;color:var(--blue);margin-bottom:4px}
+.tl-item.exp .tl-date{color:var(--gold)}
+.tl-h{font-size:.98rem;font-weight:600;color:var(--ink);line-height:1.4}
+.tl-org{font-size:.86rem;color:var(--ink2);margin-bottom:6px}
+.tl-meta{font-size:.83rem;color:var(--muted);line-height:1.6}
+.tl-meta em{color:var(--ink2);font-style:italic}
+.side-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-bottom:18px;box-shadow:var(--shadow-xs)}
+.side-card h4{font-size:.72rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:16px}
+.skill-row{margin-bottom:14px}
+.skill-row:last-child{margin-bottom:0}
+.skill-row .sk-l{font-size:.76rem;font-weight:600;color:var(--ink2);margin-bottom:7px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{padding:5px 12px;border-radius:var(--r3);font-size:.76rem;font-weight:500;background:var(--paper);border:1px solid var(--line);color:var(--ink2);transition:all .2s}
+.tag:hover{background:var(--blue-soft);border-color:rgba(31,73,214,.3);color:var(--blue);transform:translateY(-2px)}
+.award-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:.85rem;color:var(--ink2)}
+.award-row:last-child{border-bottom:none;padding-bottom:0}
+.award-row .yr{font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--gold);flex-shrink:0;width:34px;padding-top:1px}
+
+/* ════════ PILLARS ════════ */
+.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.pillar{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:38px 34px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.pillar::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;transform:scaleX(1);transform-origin:left;transition:transform .4s}
+.pillar:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.pillar-fire{background:linear-gradient(160deg,#fdf2f3,#fff 72%);border-color:rgba(189,47,72,.20)}
+.pillar-agri{background:linear-gradient(160deg,#edf8f1,#fff 72%);border-color:rgba(15,122,82,.20)}
+.pillar-drone{background:linear-gradient(160deg,#eef3fe,#fff 72%);border-color:rgba(31,73,214,.20)}
+.pillar-ai{background:linear-gradient(160deg,#f5effc,#fff 72%);border-color:rgba(109,59,212,.20)}
+.pillar-fire::after{background:linear-gradient(90deg,var(--rose),var(--gold))}
+.pillar-agri::after{background:linear-gradient(90deg,var(--emerald),var(--cyan))}
+.pillar-drone::after{background:linear-gradient(90deg,var(--blue),var(--indigo))}
+.pillar-ai::after{background:linear-gradient(90deg,var(--violet),var(--rose))}
+.pillar-ico{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;margin-bottom:20px}
+.pillar-ico svg{width:29px;height:29px;stroke-width:1.6}
+.pillar-fire .pillar-ico{background:rgba(189,47,72,.13);color:var(--rose)}
+.pillar-agri .pillar-ico{background:rgba(15,122,82,.13);color:var(--emerald)}
+.pillar-drone .pillar-ico{background:rgba(31,73,214,.13);color:var(--blue)}
+.pillar-ai .pillar-ico{background:rgba(109,59,212,.13);color:var(--violet)}
+.pillar h3{font-family:var(--serif);font-size:1.4rem;font-weight:600;color:var(--ink);margin-bottom:11px}
+.pillar p{font-size:.96rem;color:var(--ink2);line-height:1.75;margin-bottom:18px}
+.pillar-tags{display:flex;flex-wrap:wrap;gap:7px}
+.pillar-tag{font-size:.72rem;font-weight:600;padding:5px 11px;border-radius:var(--r3);background:rgba(255,255,255,.72);border:1px solid var(--line);color:var(--ink2)}
+
+/* ════════ PROJECTS ════════ */
+.proj-grid{display:flex;flex-direction:column;gap:18px}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow-xs);transition:transform .25s,box-shadow .25s;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+.proj:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.proj-side{display:flex;flex-direction:column;gap:8px;min-width:128px}
+.proj-role{font-size:.72rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,var(--blue),var(--indigo));padding:5px 11px;border-radius:var(--r3);text-align:center}
+.proj-role.contrib{background:linear-gradient(135deg,var(--gold),var(--gold-bright))}
+.proj-period{font-family:var(--mono);font-size:.74rem;color:var(--muted);text-align:center}
+.proj-fund{font-size:.68rem;color:var(--muted2);text-align:center;line-height:1.4}
+.proj h3{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--ink);line-height:1.35;margin-bottom:8px}
+.proj p{font-size:.9rem;color:var(--muted);line-height:1.7;margin-bottom:12px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px}
+.proj-tag{font-size:.7rem;font-weight:600;padding:3px 10px;border-radius:var(--r3);background:var(--blue-soft);border:1px solid rgba(31,73,214,.16);color:var(--blue)}
+
+/* ════════ TEACHING ════════ */
+.teach-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+.course-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow-xs);margin-bottom:16px;display:flex;gap:16px;align-items:flex-start}
+.course-card:last-child{margin-bottom:0}
+.course-ico{width:46px;height:46px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;flex-shrink:0}
+.course-ico svg{width:23px;height:23px}
+.course-card h3{font-family:var(--serif);font-size:1.08rem;font-weight:600;color:var(--ink);margin-bottom:4px}
+.course-card .lvl{font-size:.74rem;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px}
+.course-card p{font-size:.87rem;color:var(--muted);line-height:1.6}
+.teach-note{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow-xs)}
+.teach-note h4{font-size:.72rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:14px}
+.teach-note ul{list-style:none}
+.teach-note li{font-size:.88rem;color:var(--ink2);padding:9px 0 9px 24px;position:relative;border-bottom:1px solid var(--line-soft);line-height:1.55}
+.teach-note li:last-child{border-bottom:none}
+.teach-note li::before{content:'';position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:2px;background:linear-gradient(135deg,var(--blue),var(--gold-bright))}
+
+/* ════════ PUBLICATIONS ════════ */
+.pub-tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:26px}
+.search-box{position:relative;flex:1;min-width:240px;max-width:420px}
+.search-box svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
+.search-box input{width:100%;padding:12px 16px 12px 42px;border-radius:var(--r3);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:.9rem;box-shadow:var(--shadow-xs);transition:border-color .2s,box-shadow .2s}
+.search-box input::placeholder{color:var(--muted2)}
+.search-box input:focus{outline:none;border-color:rgba(31,73,214,.5);box-shadow:0 0 0 4px rgba(31,73,214,.10)}
+.pub-count{font-size:.82rem;color:var(--muted)}
+.pub-count b{color:var(--ink);font-weight:600}
+.pub-group{margin-bottom:34px}
+.pub-group:last-child{margin-bottom:0}
+.pub-group-h{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.pub-group-h h3{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--ink)}
+.pub-group-h .cnt{font-size:.74rem;font-weight:600;color:var(--blue);background:var(--blue-soft);padding:3px 10px;border-radius:var(--r3)}
+.pub-group-h .ln{flex:1;height:1px;background:var(--line)}
+.pub-list{display:flex;flex-direction:column;gap:12px}
+.pub{display:grid;grid-template-columns:58px 1fr;gap:18px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:18px 22px;box-shadow:var(--shadow-xs);transition:transform .22s,box-shadow .22s,border-color .22s;opacity:0;transform:translateY(16px)}
+.pub.in{opacity:1;transform:none}
+.pub:hover{transform:translateX(4px);box-shadow:var(--shadow);border-color:rgba(31,73,214,.25)}
+.pub.hide{display:none}
+.pub-year{font-family:var(--mono);font-size:.76rem;font-weight:600;color:var(--blue);background:var(--blue-soft);border-radius:8px;padding:5px 0;text-align:center;height:fit-content}
+.pub.feat .pub-year{color:var(--gold);background:var(--gold-soft)}
+.pub-title{font-size:.98rem;font-weight:600;color:var(--ink);line-height:1.4;margin-bottom:5px}
+.pub-authors{font-size:.82rem;color:var(--muted);line-height:1.55;margin-bottom:7px}
+.pub-authors b{color:var(--ink2);font-weight:700}
+.pub-venue{font-size:.84rem;color:var(--ink2);margin-bottom:10px}
+.pub-venue em{color:var(--muted);font-style:italic}
+.pub-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:var(--r3);font-size:.7rem;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.b-q1{background:var(--emerald-soft);color:var(--emerald);border-color:rgba(15,122,82,.2)}
+.b-q2{background:#eaf2fb;color:#2563a8;border-color:rgba(37,99,168,.2)}
+.b-if{background:var(--blue-soft);color:var(--blue);border-color:rgba(31,73,214,.18)}
+.b-cite{background:var(--gold-soft);color:var(--gold);border-color:rgba(169,119,42,.25)}
+.b-ieee{background:#e7effb;color:#0a4f9e;border-color:rgba(10,79,158,.2)}
+.b-note{background:var(--paper);color:var(--muted);border-color:var(--line)}
+.b-star{background:linear-gradient(135deg,var(--gold),var(--gold-bright));color:#fff;border:none;font-weight:700}
+.pub-doi{margin-top:9px;font-family:var(--mono);font-size:.73rem}
+.pub-doi a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line)}
+.pub-doi a:hover{color:var(--blue);text-decoration-color:var(--blue)}
+.no-results{display:none;text-align:center;padding:46px;color:var(--muted);font-size:.95rem}
+.no-results.show{display:block}
+
+/* ════════ CONTACT ════════ */
+.contact{position:relative;z-index:1;padding:clamp(28px,5vw,56px) clamp(18px,4vw,44px)}
+.contact-band{max-width:var(--maxw);margin:0 auto;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:28px;padding:clamp(38px,6vw,68px);color:#fff;box-shadow:var(--shadow-lg)}
+.contact-band::before{content:'';position:absolute;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(58,108,255,.30),transparent 70%);top:-180px;right:-120px}
+.contact-band::after{content:'';position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(202,162,78,.20),transparent 70%);bottom:-180px;left:-100px}
+.contact-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,60px);align-items:center}
+.contact-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.74rem;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold-bright);margin-bottom:18px}
+.contact h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.14;letter-spacing:-.5px;margin-bottom:16px}
+.contact p{color:rgba(255,255,255,.72);font-size:1rem;line-height:1.75;margin-bottom:22px;max-width:460px}
+.cinfo{display:flex;flex-direction:column;gap:13px}
+.cinfo a,.cinfo div{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.88);font-size:.9rem}
+.cinfo .ci{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.10);display:grid;place-items:center;flex-shrink:0}
+.cinfo .ci svg{width:18px;height:18px;color:#fff}
+.cinfo a:hover{color:#fff}
+.contact-links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.clink{display:flex;align-items:center;gap:13px;padding:15px 17px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:transform .2s,background .2s,border-color .2s}
+.clink:hover{transform:translateY(-3px);background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.28)}
+.clink .ci{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;background:rgba(255,255,255,.10);color:#fff}
+.clink .ci svg{width:19px;height:19px}
+.clink b{display:block;font-size:.88rem;font-weight:600;color:#fff;line-height:1.2}
+.clink span{font-size:.72rem;color:rgba(255,255,255,.55)}
+.clink.primary{background:linear-gradient(135deg,var(--blue),var(--indigo));border-color:transparent;grid-column:1/-1}
+.clink.primary .ci{background:rgba(255,255,255,.18)}
+
+/* ════════ FOOTER ════════ */
+footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:clamp(40px,6vw,68px);padding:34px clamp(18px,4vw,44px)}
+.foot-inner{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.foot-brand{font-family:var(--serif);font-weight:600;font-size:1.02rem;color:var(--ink)}
+.foot-brand span{display:block;font-family:var(--sans);font-size:.76rem;color:var(--muted);font-weight:400;margin-top:2px}
+.foot-meta{font-size:.74rem;color:var(--muted2);text-align:right;line-height:1.6}
+
+/* ════════ REVEAL ════════ */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ════════ RESPONSIVE ════════ */
+@media(max-width:980px){
+  .hero-inner{grid-template-columns:1fr;gap:46px}.hero-photo{order:-1}.photo-stack{width:min(280px,72vw)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr}.teach-grid{grid-template-columns:1fr}
+  .contact-inner{grid-template-columns:1fr;gap:34px}
+  .nav-links{display:none}
+  .nav-links.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:rgba(247,249,252,.98);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:14px;gap:2px;box-shadow:var(--shadow)}
+  .nav-links.open a{padding:12px 16px}.nav-toggle{display:grid;place-items:center}.nav-cta{display:none}
+}
+@media(max-width:560px){
+  .stats-grid{grid-template-columns:1fr}.contact-links{grid-template-columns:1fr}
+  .pub{grid-template-columns:1fr;gap:12px}.pub-year{width:58px}
+  .proj{grid-template-columns:1fr;gap:16px}.proj-side{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .photo-chip{transform:scale(.9)}.chip-cite{left:-8px}.chip-h{right:-4px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<!-- Academic portfolio · premium light · v4 (Scholar-synced, 40 papers) -->
+<div class="progress" id="progress"></div>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="nav">
+  <a href="#home" class="nav-brand"><span class="dot"></span><span class="pre">Dr.</span>&nbsp;Naqqash Dilshad</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://scholar.google.com/citations?user=-HJ5v7EAAAAJ&hl=en" target="_blank" rel="noopener" class="nav-cta">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5h3.6V20h4.2v-6h4.4v6h4.2V9.5H20z"/></svg>Scholar</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</nav>
+
+<!-- ═══════════ HOME / HERO ═══════════ -->
+<header class="hero" id="home">
+  <canvas id="net"></canvas>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="h-pill"><span class="live"></span> Sejong University · Seoul, South Korea</div>
+      <h1 class="hero-name">Naqqash<br><span class="grad">Dilshad</span>, <span style="font-size:.55em;letter-spacing:-.5px">Ph.D.</span></h1>
+      <p class="hero-role">Assistant Professor <span class="sep">·</span> MIEEE</p>
+      <p class="hero-dept">Department of Computer Science &amp; Engineering · Sejong University, Seoul. Building efficient computer-vision and deep-learning systems for the real world — fire and disaster detection, precision agriculture, intelligent drones, and edge AI.</p>
+      <div class="hero-badges">
+        <span class="hb"><i style="background:var(--blue)"></i> Computer Vision</span>
+        <span class="hb"><i style="background:var(--indigo)"></i> Deep Learning</span>
+        <span class="hb"><i style="background:var(--emerald)"></i> Smart Agriculture</span>
+        <span class="hb"><i style="background:var(--cyan)"></i> IoT &amp; Edge AI</span>
+        <span class="hb"><i style="background:var(--rose)"></i> Fire Detection</span>
+        <span class="hb"><i style="background:var(--gold)"></i> UAV Surveillance</span>
+      </div>
+      <div class="hero-cta">
+        <a href="Naqqash-Dilshad-CV.pdf" target="_blank" rel="noopener" class="btn btn-primary" data-magnetic>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg>
+          Download CV
+        </a>
+        <a href="https://scholar.google.com/citations?user=-HJ5v7EAAAAJ&hl=en" target="_blank" rel="noopener" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5h3.6V20h4.2v-6h4.4v6h4.2V9.5H20z"/></svg>Google Scholar</a>
+        <a href="https://github.com/NaqqashDilshad" target="_blank" rel="noopener" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>GitHub</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-stack">
+        <div class="photo-bg1"></div>
+        <div class="photo-bg2"></div>
+        <div class="photo-frame"><img src="IMG_2884.JPG" alt="Dr. Naqqash Dilshad"/></div>
+        <div class="photo-chip chip-cite">
+          <div class="chip-ico" style="background:var(--gold-soft);color:var(--gold)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+          <div><div class="big">833</div><div class="lbl">Citations</div></div>
+        </div>
+        <div class="photo-chip chip-h">
+          <div class="chip-ico" style="background:var(--blue-soft);color:var(--blue)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 12h7M11 5v14M15 9l3-2v12"/></svg></div>
+          <div><div class="big">14</div><div class="lbl">h-index</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats wrap">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="stat-num" data-target="833">0</div><div class="stat-label">Total Citations</div><div class="stat-sub">Google Scholar</div></div>
+      <div class="stat reveal d1"><div class="stat-num" data-target="14">0</div><div class="stat-label">h-index</div><div class="stat-sub">Google Scholar</div></div>
+      <div class="stat reveal d2"><div class="stat-num" data-target="17">0</div><div class="stat-label">i10-index</div><div class="stat-sub">Google Scholar</div></div>
+      <div class="stat reveal d3"><div class="stat-num" data-target="40">0</div><div class="stat-label">Publications</div><div class="stat-sub">Journals &amp; conferences, 2016–2026</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="eyebrow reveal">About</div>
+    <h2 class="sec-title reveal d1">Education, experience &amp; background</h2>
+    <div class="about-grid">
+      <div>
+        <div class="prose reveal d2">
+          <p>Dr. <strong>Naqqash Dilshad</strong> is an Assistant Professor in the Department of Computer Science &amp; Engineering at <strong>Sejong University</strong>, Seoul. He earned his Ph.D. in Computer &amp; Information Security at Sejong University, where his dissertation focused on <span class="hl">deep learning for visual surveillance</span> — deployable solutions for smart-city analysis and security.</p>
+          <p>His research builds lightweight, efficient neural architectures that run on resource-constrained IoT and edge devices, addressing real-world challenges in fire and disaster detection, precision agriculture, and intelligent drone surveillance. He has led and contributed to several nationally funded research projects and collaborates internationally across South Korea, Saudi Arabia, Finland, and Pakistan.</p>
+        </div>
+        <div class="reveal d2">
+          <h3 class="tl-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg>Education</h3>
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-date">Mar 2020 — Feb 2024</div><div class="tl-h">Ph.D., Computer &amp; Information Security</div><div class="tl-org">Sejong University, Seoul, South Korea · CGPA 4.20/4.50 (93.3%)</div><div class="tl-meta">Thesis: <em>Deep Learning for Visual Surveillance: Deployable Solutions for Smart City Analysis and Security.</em> Advisor: Distinguished Prof. JaeSeung Song.</div></div>
+            <div class="tl-item"><div class="tl-date">Feb 2015 — Sep 2018</div><div class="tl-h">M.S., Computer Science</div><div class="tl-org">COMSATS University, Islamabad, Pakistan · CGPA 3.45/4.00 (79%)</div><div class="tl-meta">Thesis: <em>SNR Prediction in WSN using Machine Learning Techniques.</em> Advisor: Assoc. Prof. Muhammad Khalil Afzal.</div></div>
+            <div class="tl-item"><div class="tl-date">Aug 2010 — Feb 2015</div><div class="tl-h">B.S., Computer Science</div><div class="tl-org">Abdul Wali Khan University, Mardan, Pakistan · CGPA 3.40/4.00 (76%)</div><div class="tl-meta">Final-year project: <em>Mardan-Droid</em>, an Android application for Mardan City. Advisor: Asst. Prof. Salman Khan.</div></div>
+          </div>
+          <h3 class="tl-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Professional Experience</h3>
+          <div class="timeline">
+            <div class="tl-item exp"><div class="tl-date">Mar 2024 — Present</div><div class="tl-h">Assistant Professor</div><div class="tl-org">Dept. of Computer Science &amp; Engineering, Sejong University, Seoul</div><div class="tl-meta">Teaching, curriculum development, student mentoring, and an active research program in applied computer vision.</div></div>
+            <div class="tl-item exp"><div class="tl-date">Mar 2020 — Feb 2024</div><div class="tl-h">Graduate Research Assistant</div><div class="tl-org">Software Engineering &amp; Security Lab, Sejong University</div><div class="tl-meta">Mentored M.S. students, published journal and conference papers, and led core development work across multiple projects.</div></div>
+            <div class="tl-item exp"><div class="tl-date">May 2020 — Feb 2024</div><div class="tl-h">Project Lead — On-Device AI in 5G (IITP)</div><div class="tl-org">Institute of Information &amp; Communications Technology Planning &amp; Evaluation</div><div class="tl-meta">Built computer-vision systems for surveillance: fire detection, contextual analysis, vehicle re-ID, image captioning, and pose estimation.</div></div>
+            <div class="tl-item exp"><div class="tl-date">Feb 2015 — Feb 2018</div><div class="tl-h">Research Assistant</div><div class="tl-org">Zong Research Lab</div><div class="tl-meta">Data collection &amp; analysis, experimental design, and research dissemination at conferences.</div></div>
+            <div class="tl-item exp"><div class="tl-date">May 2014 — Jan 2015</div><div class="tl-h">Android Application Developer</div><div class="tl-org">Hack on Tech</div><div class="tl-meta">Developed Android applications integrating external APIs, with unit testing and bug resolution.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ RESEARCH ═══════════ -->
+<section class="sec sec--tint" id="research">
+  <div class="wrap">
+    <div class="eyebrow reveal">Research</div>
+    <h2 class="sec-title reveal d1">Areas &amp; interests</h2>
+    <p class="sec-sub reveal d2">Interconnected domains unified by one idea — efficient deep learning that deploys on real IoT and edge hardware, not just in the lab.</p>
+    <div class="pillars">
+      <div class="pillar pillar-fire reveal d1">
+        <div class="pillar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
+        <h3>Safety &amp; Disaster Detection</h3>
+        <p>Lightweight CNN and attention architectures for real-time fire and smoke detection in smart-city IoT environments, deployable on edge devices.</p>
+        <div class="pillar-tags"><span class="pillar-tag">OFAN · IEEE IoT J.</span><span class="pillar-tag">FlameNet · Smart Cities</span><span class="pillar-tag">YOLOFlame · Alex. Eng. J.</span></div>
+      </div>
+      <div class="pillar pillar-agri reveal d2">
+        <div class="pillar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></div>
+        <h3>Precision Agriculture AI</h3>
+        <p>Vision Transformers and channel-attention CNNs that detect plant disease and pests on affordable, resource-constrained hardware — AI for food security.</p>
+        <div class="pillar-tags"><span class="pillar-tag">Plant Disease · Sensors ×135</span><span class="pillar-tag">Pest Recognition · Sci. Reports</span><span class="pillar-tag">Agriculture · MDPI</span></div>
+      </div>
+      <div class="pillar pillar-drone reveal d3">
+        <div class="pillar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.3"/><circle cx="18" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><circle cx="18" cy="18" r="2.3"/><rect x="9.3" y="9.3" width="5.4" height="5.4" rx="1.3"/><path d="M7.6 7.6 9.3 9.3M16.4 7.6 14.7 9.3M7.6 16.4 9.3 14.7M16.4 16.4 14.7 14.7"/></svg></div>
+        <h3>Intelligent Drones &amp; Surveillance</h3>
+        <p>UAV-based video surveillance, GPS-free drone localization (LocateUAV), and vehicle re-identification. The 2020 survey is a widely cited reference, with 166 citations.</p>
+        <div class="pillar-tags"><span class="pillar-tag">Drone Survey · IEEE ICTC ×166</span><span class="pillar-tag">LocateUAV · IEEE IoT J.</span><span class="pillar-tag">Vehicle Re-ID</span></div>
+      </div>
+      <div class="pillar pillar-ai reveal d4">
+        <div class="pillar-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><circle cx="12" cy="12" r="2.3"/><path d="M12 7v2.7M10.4 13.6 6.6 17.3M13.6 13.6l3.8 3.7"/></svg></div>
+        <h3>AI for Society &amp; Health</h3>
+        <p>Deep learning applied to broader problems: cyber defense &amp; security, crowd counting, bioinformatics (protein binding, DNA modification), and medical imaging.</p>
+        <div class="pillar-tags"><span class="pillar-tag">Deep-ProBind · BMC Bioinf.</span><span class="pillar-tag">Cyber Defense · Sci. Reports</span><span class="pillar-tag">MedGuard · IEEE JBHI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PUBLICATIONS ═══════════ -->
+<section class="sec" id="publications">
+  <div class="wrap">
+    <div class="eyebrow reveal">Publications</div>
+    <h2 class="sec-title reveal d1">Complete list of publications</h2>
+    <p class="sec-sub reveal d2">All 40 publications (2016–2026) as listed on his <a href="https://scholar.google.com/citations?user=-HJ5v7EAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar profile</a>, with live citation counts. Search by title, venue, or co-author.</p>
+    <div class="pub-tools reveal d2">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="pubSearch" placeholder="Search papers, journals, co-authors…" autocomplete="off"/>
+      </div>
+      <div class="pub-count" id="pubCount">Showing <b>all 40</b> publications</div>
+    </div>
+
+    <div id="pubWrap">
+      <!-- JOURNAL ARTICLES -->
+      <div class="pub-group" data-group="journal">
+        <div class="pub-group-h reveal"><h3>Journal Articles</h3><span class="cnt">26</span><span class="ln"></span></div>
+        <div class="pub-list">
+          <article class="pub feat" data-s="visual intelligence precision agriculture plant disease detection efficient vision transformers sensors mdpi parez"><div class="pub-year">2023</div><div class="pub-body"><div class="pub-title">Visual Intelligence in Precision Agriculture: Exploring Plant Disease Detection via Efficient Vision Transformers</div><div class="pub-authors">S. Parez, <b>N. Dilshad</b>, N. S. Alghamdi, T. M. Alanazi, J. W. Lee</div><div class="pub-venue">Sensors · <em>MDPI</em>, 23(15), 6949</div><div class="pub-meta"><span class="badge b-star">★ 135 citations</span><span class="badge b-q2">Q2</span><span class="badge b-if">IF 3.9</span></div><div class="pub-doi"><a href="https://www.mdpi.com/1424-8220/23/15/6949" target="_blank" rel="noopener">mdpi.com/1424-8220/23/15/6949</a></div></div></article>
+          <article class="pub feat" data-s="locateuav unmanned aerial vehicle location estimation contextual analysis iot ieee internet of things dilshad ullah kim seo"><div class="pub-year">2022</div><div class="pub-body"><div class="pub-title">LocateUAV: Unmanned Aerial Vehicle Location Estimation via Contextual Analysis in an IoT Environment</div><div class="pub-authors"><b>N. Dilshad</b>, A. Ullah, J. Kim, J. Seo</div><div class="pub-venue">IEEE Internet of Things Journal, 10(5), 4021–4033</div><div class="pub-meta"><span class="badge b-cite">54 citations</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 10.6</span><span class="badge b-ieee">IEEE</span></div></div></article>
+          <article class="pub" data-s="fairness cognitive radio networks models measurement methods journal network computer applications elsevier khan rehmani umer"><div class="pub-year">2016</div><div class="pub-body"><div class="pub-title">Fairness in Cognitive Radio Networks: Models, Measurement Methods, Applications, and Future Research Directions</div><div class="pub-authors">U. U. Khan, <b>N. Dilshad</b>, M. H. Rehmani, T. Umer</div><div class="pub-venue">Journal of Network and Computer Applications · <em>Elsevier</em>, 73, 12–26</div><div class="pub-meta"><span class="badge b-cite">53 citations</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 3.5</span></div></div></article>
+          <article class="pub" data-s="efficient deep learning framework fire detection complex surveillance environment computer systems science engineering csse khan song"><div class="pub-year">2023</div><div class="pub-body"><div class="pub-title">Efficient Deep Learning Framework for Fire Detection in Complex Surveillance Environment</div><div class="pub-authors"><b>N. Dilshad</b>, T. Khan, J. Song</div><div class="pub-venue">Computer Systems Science and Engineering, 46(1), 749–764</div><div class="pub-meta"><span class="badge b-cite">47 citations</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 4.40</span></div></div></article>
+          <article class="pub" data-s="interworking modbus internet of things platform industrial services digital communications networks elsevier elamanov son flynn yoo song"><div class="pub-year">2022</div><div class="pub-body"><div class="pub-title">Interworking between Modbus and Internet of Things Platform for Industrial Services</div><div class="pub-authors">S. Elamanov, H. Son, B. Flynn, S. K. Yoo, <b>N. Dilshad</b>, J. Song</div><div class="pub-venue">Digital Communications and Networks · <em>Elsevier</em></div><div class="pub-meta"><span class="badge b-cite">46 citations</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 6.35</span></div></div></article>
+          <article class="pub" data-s="deep-probind binding protein prediction transformer deep learning bmc bioinformatics springer khan noor awan iqbal"><div class="pub-year">2025</div><div class="pub-body"><div class="pub-title">Deep-ProBind: Binding Protein Prediction with a Transformer-Based Deep Learning Model</div><div class="pub-authors">S. Khan, N. Noor, H. H. Awan, S. Iqbal, A. AlQahtani, <b>N. Dilshad</b>, N. Ahmad</div><div class="pub-venue">BMC Bioinformatics · <em>Springer Nature</em>, 26(1), 88</div><div class="pub-meta"><span class="badge b-cite">45 citations</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 3.9</span></div><div class="pub-doi"><a href="https://link.springer.com/article/10.1186/s12859-025-06101-8" target="_blank" rel="noopener">link.springer.com/article/10.1186/s12859-025-06101-8</a></div></div></article>
+          <article class="pub" data-s="toward efficient fire detection iot environment modified attention network large scale dataset ofan ieee internet of things dilshad khan alghamdi taleb song"><div class="pub-year">2024</div><div class="pub-body"><div class="pub-title">Toward Efficient Fire Detection in IoT Environment: A Modified Attention Network and Large-Scale Dataset (OFAN)</div><div class="pub-authors"><b>N. Dilshad</b>, S. U. Khan, N. S. Alghamdi, T. Taleb, J. Song</div><div class="pub-venue">IEEE Internet of Things Journal, 11(8), 13467–13481</div><div class="pub-meta"><span class="badge b-cite">45 citations</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 10.6</span><span class="badge b-ieee">IEEE</span></div><div class="pub-doi"><a href="https://doi.org/10.1109/JIOT.2023.3336931" target="_blank" rel="noopener">doi.org/10.1109/JIOT.2023.3336931</a></div></div></article>
+          <article class="pub" data-s="towards sustainable agricultural systems lightweight deep learning plant disease detection csse parez alanazi lee"><div class="pub-year">2023</div><div class="pub-body"><div class="pub-title">Towards Sustainable Agricultural Systems: A Lightweight Deep Learning Model for Plant Disease Detection</div><div class="pub-authors">S. Parez, <b>N. Dilshad</b>, T. M. Alanazi, J.-W. Lee</div><div class="pub-venue">Computer Systems Science and Engineering, 47(1), 515–536</div><div class="pub-meta"><span class="badge b-cite">44 citations</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 4.40</span></div></div></article>
+          <article class="pub" data-s="enhancing sumoylation site prediction deep neural network discriminative features life mdpi bioinformatics khan iqbal almufareh alsubaie"><div class="pub-year">2023</div><div class="pub-body"><div class="pub-title">Enhancing Sumoylation Site Prediction: A Deep Neural Network with Discriminative Features</div><div class="pub-authors">S. Khan, M. Khan, N. Iqbal, <b>N. Dilshad</b>, M. F. Almufareh, N. Alsubaie</div><div class="pub-venue">Life · <em>MDPI</em>, 13(11), 2153</div><div class="pub-meta"><span class="badge b-cite">31 citations</span><span class="badge b-q2">Q2</span><span class="badge b-if">IF 3.2</span></div><div class="pub-doi"><a href="https://www.mdpi.com/2075-1729/13/11/2153" target="_blank" rel="noopener">mdpi.com/2075-1729/13/11/2153</a></div></div></article>
+          <article class="pub" data-s="integrating ai security information event management real time cyber defense scientific reports nature khan ahmad noor alqahtani"><div class="pub-year">2025</div><div class="pub-body"><div class="pub-title">Integrating AI in Security Information and Event Management for Real-Time Cyber Defense</div><div class="pub-authors">S. Khan, N. Ahmad, S. Noor, S. A. AlQahtani, <b>N. Dilshad</b></div><div class="pub-venue">Scientific Reports · <em>Nature Portfolio</em>, 15(1), 35872</div><div class="pub-meta"><span class="badge b-cite">25 citations</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 3.9</span><span class="badge b-note">Nature Portfolio</span></div></div></article>
+          <article class="pub feat" data-s="visual intelligence smart cities lightweight deep learning fire detection iot flamenet smart cities mdpi nadeem alghamdi dang song nam moon"><div class="pub-year">2023</div><div class="pub-body"><div class="pub-title">Visual Intelligence in Smart Cities: A Lightweight Deep Learning Model for Fire Detection in an IoT Environment (FlameNet)</div><div class="pub-authors">M. Nadeem, <b>N. Dilshad</b>, N. S. Alghamdi, L. M. Dang, H.-K. Song, J. Nam, H. Moon</div><div class="pub-venue">Smart Cities · <em>MDPI</em>, 6(5), 2245–2259</div><div class="pub-meta"><span class="badge b-cite">20 citations</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 6.4</span><span class="badge b-note">UN SDG 11</span></div><div class="pub-doi"><a href="https://doi.org/10.3390/smartcities6050103" target="_blank" rel="noopener">doi.org/10.3390/smartcities6050103</a></div></div></article>
+          <article class="pub" data-s="computer aided diagnosis spontaneous abortion histopathology dataset benchmark products of conception diagnostics mdpi mahmood ullah latif"><div class="pub-year">2024</div><div class="pub-body"><div class="pub-title">Computer-Aided Diagnosis in Spontaneous Abortion: A Histopathology Dataset and Benchmark for Products of Conception</div><div class="pub-authors">T. Mahmood, Z. Ullah, A. Latif, B. A. Sultan, M. Zubair, Z. Ullah, A. Z. Ansari, <b>N. Dilshad</b></div><div class="pub-venue">Diagnostics · <em>MDPI</em>, 14(24), 2877</div><div class="pub-meta"><span class="badge b-cite">12 citations</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 3.3</span></div><div class="pub-doi"><a href="https://www.mdpi.com/2075-4418/14/24/2877" target="_blank" rel="noopener">mdpi.com/2075-4418/14/24/2877</a></div></div></article>
+          <article class="pub" data-s="medguard protecting sensitive healthcare data privacy preserving language models ieee journal biomedical health informatics javed ali shah kwak"><div class="pub-year">2025</div><div class="pub-body"><div class="pub-title">MedGuard: Protecting Sensitive Healthcare Data with Privacy-Preserving Language Models</div><div class="pub-authors">H. Javed, F. Ali, B. Shah, <b>N. Dilshad</b>, D. Kwak</div><div class="pub-venue">IEEE Journal of Biomedical and Health Informatics</div><div class="pub-meta"><span class="badge b-cite">11 citations</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 6.7</span><span class="badge b-ieee">IEEE</span></div></div></article>
+          <article class="pub" data-s="channel attention driven optimized cnn efficient early detection plant diseases resource constrained environment agriculture mdpi parez lee"><div class="pub-year">2025</div><div class="pub-body"><div class="pub-title">A Channel Attention-Driven Optimized CNN for Efficient Early Detection of Plant Diseases in Resource-Constrained Environment</div><div class="pub-authors">S. Parez, <b>N. Dilshad</b>, J. W. Lee</div><div class="pub-venue">Agriculture · <em>MDPI</em>, 15(2), 127</div><div class="pub-meta"><span class="badge b-cite">11 citations</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 3.6</span></div><div class="pub-doi"><a href="https://doi.org/10.3390/agriculture15020127" target="_blank" rel="noopener">doi.org/10.3390/agriculture15020127</a></div></div></article>
+          <article class="pub" data-s="optimized deep learning based network attention module efficient fire detection fire mdpi altaf yasir kim"><div class="pub-year">2025</div><div class="pub-body"><div class="pub-title">An Optimized Deep-Learning-Based Network with an Attention Module for Efficient Fire Detection</div><div class="pub-authors">M. Altaf, M. Yasir, <b>N. Dilshad</b>, W. Kim</div><div class="pub-venue">Fire · <em>MDPI</em>, 8(1), 15</div><div class="pub-meta"><span class="badge b-cite">8 citations</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 2.7</span></div><div class="pub-doi"><a href="https://doi.org/10.3390/fire8010015" target="_blank" rel="noopener">doi.org/10.3390/fire8010015</a></div></div></article>
+          <article class="pub" data-s="towards precision agriculture metaheuristic model compression enhanced pest recognition scientific reports nature parez alghamdi mahmood ullah khan houda"><div class="pub-year">2025</div><div class="pub-body"><div class="pub-title">Towards Precision Agriculture: Metaheuristic Model Compression for Enhanced Pest Recognition</div><div class="pub-authors">S. Parez, N. S. Alghamdi, T. Mahmood, W. Ullah, M. A. Khan, T. Houda, <b>N. Dilshad</b></div><div class="pub-venue">Scientific Reports · <em>Nature Portfolio</em>, 15(1), 20805</div><div class="pub-meta"><span class="badge b-cite">6 citations</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 3.9</span><span class="badge b-note">Nature Portfolio</span></div><div class="pub-doi"><a href="https://www.nature.com/articles/s41598-025-08307-5" target="_blank" rel="noopener">nature.com/articles/s41598-025-08307-5</a></div></div></article>
+          <article class="pub" data-s="artificial neural network estimation heated convective carreau nanofluid model magnetic heat source sink cross diffusions chaos solitons fractals shah masood"><div class="pub-year">2025</div><div class="pub-body"><div class="pub-title">Artificial Neural Network Estimation for Heated Convective Carreau Nanofluid Model under Magnetic, Heat Source/Sink and Cross Diffusions</div><div class="pub-authors">N. A. Shah, K. Masood, <b>N. Dilshad</b></div><div class="pub-venue">Chaos, Solitons &amp; Fractals · <em>Elsevier</em>, 200, 117171</div><div class="pub-meta"><span class="badge b-cite">5 citations</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 5.3</span></div></div></article>
+          <article class="pub" data-s="robust counting overcrowded scenes batch free normalized deep convnet csse crowd zahir khan ullah ishaq lee"><div class="pub-year">2023</div><div class="pub-body"><div class="pub-title">Robust Counting in Overcrowded Scenes Using Batch-Free Normalized Deep ConvNet</div><div class="pub-authors">S. Zahir, R. U. Khan, M. Ullah, M. Ishaq, <b>N. Dilshad</b>, A. Ullah, M. Y. Lee</div><div class="pub-venue">Computer Systems Science and Engineering, 46(3), 2741–2754</div><div class="pub-meta"><span class="badge b-cite">4 citations</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 4.40</span></div></div></article>
+          <article class="pub" data-s="semantic aware 6g networking open ran vision ar vr ieee consumer electronics magazine shah gregory alghamdi ali"><div class="pub-year">2025</div><div class="pub-body"><div class="pub-title">Semantic-Aware 6G Networking: An Open RAN Vision for AR/VR</div><div class="pub-authors">S. D. A. Shah, M. Gregory, <b>N. Dilshad</b>, N. S. Alghamdi, F. Ali</div><div class="pub-venue">IEEE Consumer Electronics Magazine</div><div class="pub-meta"><span class="badge b-cite">2 citations</span><span class="badge b-q2">Q2</span><span class="badge b-if">IF 3.6</span><span class="badge b-ieee">IEEE</span></div></div></article>
+          <article class="pub" data-s="hybrid denoising autoencoder query key attention framework intrusion detection software defined industrial networks cluster computing springer jaweed adil shoukat"><div class="pub-year">2026</div><div class="pub-body"><div class="pub-title">A Hybrid Denoising Autoencoder and Query-Key Attention-Based Framework for Intrusion Detection in Software-Defined Industrial Networks</div><div class="pub-authors">D. Jaweed, M. Adil, S. Shoukat, <b>N. Dilshad</b></div><div class="pub-venue">Cluster Computing · <em>Springer</em>, 29(4), 232</div><div class="pub-meta"><span class="badge b-cite">1 citation</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 3.6</span></div></div></article>
+          <article class="pub feat" data-s="yoloflame benchmarking vehicle fire smoke detection urban environments alexandria engineering journal elsevier dilshad parez khan mahmood alghamdi"><div class="pub-year">2026</div><div class="pub-body"><div class="pub-title">YOLOFlame: Benchmarking Vehicle Fire and Smoke Detection in Urban Environments</div><div class="pub-authors"><b>N. Dilshad</b>, S. Parez, S. U. Khan, T. Mahmood, N. S. Alghamdi</div><div class="pub-venue">Alexandria Engineering Journal · <em>Elsevier</em>, 141, 109–118</div><div class="pub-meta"><span class="badge b-cite">1 citation</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 8.37</span></div></div></article>
+          <article class="pub" data-s="deep learning framework interpretable feature selection accurate sumoylation site prediction scientific reports nature alyahya khan ahmad"><div class="pub-year">2026</div><div class="pub-body"><div class="pub-title">Deep Learning Framework with Interpretable Feature Selection for Accurate SUMOylation Site Prediction</div><div class="pub-authors">A. N. Alyahya, S. Khan, <b>N. Dilshad</b>, N. Ahmad</div><div class="pub-venue">Scientific Reports · <em>Nature Portfolio</em></div><div class="pub-meta"><span class="badge b-cite">1 citation</span><span class="badge b-q1">Q1</span><span class="badge b-if">IF 3.9</span><span class="badge b-note">Nature Portfolio</span></div></div></article>
+          <article class="pub" data-s="st-gcva hierarchical graph based spatio temporal reasoning robust violence detection intelligent systems applications khan alkilani abusafia ahmad ullah"><div class="pub-year">2026</div><div class="pub-body"><div class="pub-title">ST-GCVA: Hierarchical Graph-Based Spatio-Temporal Reasoning for Robust Violence Detection</div><div class="pub-authors">M. Khan, J. Alkilani, W. Abusafia, J. Ahmad, F. Ullah, <b>N. Dilshad</b></div><div class="pub-venue">Intelligent Systems with Applications, 200676</div><div class="pub-meta"><span class="badge b-q1">Q1</span><span class="badge b-if">IF 4.3</span></div></div></article>
+          <article class="pub" data-s="deep learning based identification n6-methyladenine sites hybrid feature fusion shap driven feature selection scientific reports nature alzamel uddin khan ahmad"><div class="pub-year">2026</div><div class="pub-body"><div class="pub-title">Deep Learning-Based Identification of N6-Methyladenine Sites via Hybrid Feature Fusion and SHAP-Driven Feature Selection</div><div class="pub-authors">M. Alzamel, I. Uddin, S. Khan, <b>N. Dilshad</b>, N. Ahmad</div><div class="pub-venue">Scientific Reports · <em>Nature Portfolio</em></div><div class="pub-meta"><span class="badge b-q1">Q1</span><span class="badge b-if">IF 3.9</span><span class="badge b-note">Nature Portfolio</span></div></div></article>
+          <article class="pub" data-s="enhancing security information event management w2v-bert based real time threat detection scientific reports nature khan ahmad alqahtani"><div class="pub-year">2026</div><div class="pub-body"><div class="pub-title">Enhancing Security Information and Event Management with W2V-BERT-Based Real-Time Threat Detection</div><div class="pub-authors">S. Khan, <b>N. Dilshad</b>, N. Ahmad, S. A. AlQahtani</div><div class="pub-venue">Scientific Reports · <em>Nature Portfolio</em></div><div class="pub-meta"><span class="badge b-q1">Q1</span><span class="badge b-if">IF 3.9</span><span class="badge b-note">Nature Portfolio</span></div></div></article>
+          <article class="pub" data-s="hybrid deep learning framework accurate rna m6am site prediction scientific reports uddin khan ali ahmad al-razgan"><div class="pub-year">2025</div><div class="pub-body"><div class="pub-title">Hybrid Deep Learning Framework for Accurate RNA m6Am Site Prediction</div><div class="pub-authors">I. Uddin, S. Khan, Y. A. Ali, <b>N. Dilshad</b>, N. Ahmad, M. Al-Razgan</div><div class="pub-venue">Scientific Reports · <em>Nature Portfolio</em></div><div class="pub-meta"><span class="badge b-q1">Q1</span><span class="badge b-if">IF 3.9</span><span class="badge b-note">Nature Portfolio</span></div></div></article>
+        </div>
+      </div>
+
+      <!-- INTERNATIONAL CONFERENCES -->
+      <div class="pub-group" data-group="intl">
+        <div class="pub-group-h reveal"><h3>International Conference Proceedings</h3><span class="cnt">4</span><span class="ln"></span></div>
+        <div class="pub-list">
+          <article class="pub feat" data-s="applications challenges video surveillance drone brief survey ictc ieee dilshad hwang song sung most cited"><div class="pub-year">2020</div><div class="pub-body"><div class="pub-title">Applications and Challenges in Video Surveillance via Drone: A Brief Survey</div><div class="pub-authors"><b>N. Dilshad</b>, J. Hwang, J. Song, N. Sung</div><div class="pub-venue">IEEE ICTC 2020 — Int'l Conf. on ICT Convergence · Jeju Island, Korea, pp. 728–732</div><div class="pub-meta"><span class="badge b-star">★ 166 citations — most cited</span><span class="badge b-ieee">IEEE</span></div><div class="pub-doi"><a href="https://doi.org/10.1109/ICTC49870.2020.9289536" target="_blank" rel="noopener">doi.org/10.1109/ICTC49870.2020.9289536</a></div></div></article>
+          <article class="pub" data-s="analysis use cases enabling ai ml iot service platforms ictc ieee khatoon dilshad song"><div class="pub-year">2022</div><div class="pub-body"><div class="pub-title">Analysis of Use Cases Enabling AI/ML to IoT Service Platforms</div><div class="pub-authors">N. Khatoon, <b>N. Dilshad</b>, J. Song</div><div class="pub-venue">IEEE ICTC 2022 · pp. 1431–1436</div><div class="pub-meta"><span class="badge b-cite">17 citations</span><span class="badge b-ieee">IEEE</span></div></div></article>
+          <article class="pub" data-s="dual stream siamese network vehicle re-identification dilated convolutional layers smartiot ieee dilshad song"><div class="pub-year">2021</div><div class="pub-body"><div class="pub-title">Dual-Stream Siamese Network for Vehicle Re-Identification via Dilated Convolutional Layers</div><div class="pub-authors"><b>N. Dilshad</b>, J. Song</div><div class="pub-venue">IEEE SmartIoT 2021 · Jeju, Korea, pp. 350–352</div><div class="pub-meta"><span class="badge b-cite">15 citations</span><span class="badge b-ieee">IEEE</span></div></div></article>
+          <article class="pub" data-s="ict standard activities drone of things apic-ist ksii dilshad song"><div class="pub-year">2022</div><div class="pub-body"><div class="pub-title">ICT Standard Activities for Drone of Things</div><div class="pub-authors"><b>N. Dilshad</b>, J. Song</div><div class="pub-venue">APIC-IST 2022 — Asia Pacific Int'l Conf. on Information Science and Technology, pp. 1–3</div><div class="pub-meta"><span class="badge b-note">Conference</span></div></div></article>
+        </div>
+      </div>
+
+      <!-- BOOK CHAPTER -->
+      <div class="pub-group" data-group="book">
+        <div class="pub-group-h reveal"><h3>Book Chapter</h3><span class="cnt">1</span><span class="ln"></span></div>
+        <div class="pub-list">
+          <article class="pub" data-s="empowering education through data mining tools paradigm shift towards digitization multi-industry digitalization technological governance ai era singh prakash kumar"><div class="pub-year">2025</div><div class="pub-body"><div class="pub-title">Empowering Education Through Data Mining Tools: A Paradigm Shift Towards Digitization</div><div class="pub-authors">V. Singh, A. Prakash, A. Kumar, O. Agrahari, K. Kant, S. Singh, D. K. Verma</div><div class="pub-venue">Multi-Industry Digitalization and Technological Governance in the AI Era, pp. 73–102</div><div class="pub-meta"><span class="badge b-note">Book chapter</span></div></div></article>
+        </div>
+      </div>
+
+      <!-- DOMESTIC CONFERENCES -->
+      <div class="pub-group" data-group="domestic">
+        <div class="pub-group-h reveal"><h3>Domestic Conference Proceedings</h3><span class="cnt">9 · Korea</span><span class="ln"></span></div>
+        <div class="pub-list">
+          <article class="pub" data-s="scene understanding uavs semantic ontology kics korea dilshad song"><div class="pub-year">2021</div><div class="pub-body"><div class="pub-title">Scene Understanding in UAVs via Semantic Ontology</div><div class="pub-authors"><b>N. Dilshad</b>, J. Song</div><div class="pub-venue">Proc. Korea Telecommunications Society Conference (KICS), 440–441</div><div class="pub-meta"><span class="badge b-cite">2 citations</span><span class="badge b-note">Korea</span></div></div></article>
+          <article class="pub" data-s="applying blockchain strategies iot applications study kics korea dilshad hwang song sung"><div class="pub-year">2020</div><div class="pub-body"><div class="pub-title">Applying Blockchain Strategies in IoT Applications: A Study</div><div class="pub-authors"><b>N. Dilshad</b>, J. Hwang, J. Song, N. Sung</div><div class="pub-venue">Proc. KICS Conference, Korea, 57–58</div><div class="pub-meta"><span class="badge b-cite">2 citations</span><span class="badge b-note">Korea</span></div></div></article>
+          <article class="pub" data-s="brief survey uav applications video surveillance korea telecommunications society kics dilshad hwang song sung"><div class="pub-year">2020</div><div class="pub-body"><div class="pub-title">A Brief Survey of UAV Applications in Video Surveillance</div><div class="pub-authors"><b>N. Dilshad</b>, J. Hwang, J. Song, N. Sung</div><div class="pub-venue">Proc. KICS Conference, Korea, 1172–1173</div><div class="pub-meta"><span class="badge b-cite">2 citations</span><span class="badge b-note">Korea</span></div></div></article>
+          <article class="pub" data-s="exploratory investigation semantic reasoning onem2m kics korea khatoon dilshad song"><div class="pub-year">2021</div><div class="pub-body"><div class="pub-title">Exploratory Investigation of Semantic Reasoning in oneM2M</div><div class="pub-authors">N. Khatoon, <b>N. Dilshad</b>, J. Song</div><div class="pub-venue">Proc. KICS Conference, Korea, 535–536</div><div class="pub-meta"><span class="badge b-cite">1 citation</span><span class="badge b-note">Korea</span></div></div></article>
+          <article class="pub" data-s="collision avoidance systems internet of drones overview kics korea dushime dilshad nkenyereye song"><div class="pub-year">2021</div><div class="pub-body"><div class="pub-title">Collision Avoidance Systems for Internet of Drones: An Overview</div><div class="pub-authors">K. Dushime, <b>N. Dilshad</b>, L. Nkenyereye, J. Song</div><div class="pub-venue">Proc. KICS Conference, Korea, 442–445</div><div class="pub-meta"><span class="badge b-cite">1 citation</span><span class="badge b-note">Korea</span></div></div></article>
+          <article class="pub" data-s="brief introduction recent advances vision transformers kics korea dilshad dushime song"><div class="pub-year">2022</div><div class="pub-body"><div class="pub-title">A Brief Introduction to Recent Advances in Vision Transformers</div><div class="pub-authors"><b>N. Dilshad</b>, K. Dushime, J. Song</div><div class="pub-venue">Proc. KICS Conference, Korea, 873–874</div><div class="pub-meta"><span class="badge b-note">Korea</span></div></div></article>
+          <article class="pub" data-s="short review swarm unmanned aerial vehicles kics korea dushime nkenyereye dilshad song"><div class="pub-year">2022</div><div class="pub-body"><div class="pub-title">A Short Review on Swarm of Unmanned Aerial Vehicles</div><div class="pub-authors">K. Dushime, L. Nkenyereye, <b>N. Dilshad</b>, J. Song</div><div class="pub-venue">Proc. KICS Conference, Korea, 281–283</div><div class="pub-meta"><span class="badge b-note">Korea</span></div></div></article>
+          <article class="pub" data-s="privacy preservation iot systems blockchains brief review kics korea dilshad dushime song"><div class="pub-year">2022</div><div class="pub-body"><div class="pub-title">Privacy Preservation in IoT Systems via Blockchains: A Brief Review</div><div class="pub-authors"><b>N. Dilshad</b>, K. Dushime, J. Song</div><div class="pub-venue">Proc. KICS Conference, Korea, 358–359</div><div class="pub-meta"><span class="badge b-note">Korea</span></div></div></article>
+          <article class="pub" data-s="ai enabled onem2m platform drones joint conference communications information korea dilshad song"><div class="pub-year">2021</div><div class="pub-body"><div class="pub-title">AI-Enabled oneM2M Platform for Drones</div><div class="pub-authors"><b>N. Dilshad</b>, J. Song</div><div class="pub-venue">Joint Conference on Communications and Information (Korea)</div><div class="pub-meta"><span class="badge b-note">Korea</span></div></div></article>
+        </div>
+      </div>
+    </div>
+    <div class="no-results" id="noResults">No publications match your search. <a href="#" id="clearSearch">Clear search</a></div>
+  </div>
+</section>
+
+<!-- ═══════════ TEACHING ═══════════ -->
+<section class="sec sec--tint" id="teaching">
+  <div class="wrap">
+    <div class="eyebrow reveal">Teaching</div>
+    <h2 class="sec-title reveal d1">Courses &amp; mentoring</h2>
+    <p class="sec-sub reveal d2">Teaching at Sejong University across machine learning, computer vision, and AI, supported by hands-on projects and research mentoring.</p>
+    <div class="teach-grid">
+      <div class="reveal d2">
+        <div class="course-card">
+          <div class="course-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg></div>
+          <div><div class="lvl">Undergraduate</div><h3>Courses Taught</h3>
+          <div class="tags" style="margin-top:11px"><span class="tag">Probability, Statistics &amp; Programming</span><span class="tag">Artificial Intelligence</span><span class="tag">Pattern Recognition</span></div></div>
+        </div>
+        <div class="course-card">
+          <div class="course-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <div><div class="lvl">Graduate</div><h3>Courses Taught</h3>
+          <div class="tags" style="margin-top:11px"><span class="tag">Advanced Neural Network</span><span class="tag">Advanced Pattern Classification</span><span class="tag">Special Topics on Medical Image Processing</span><span class="tag">Advanced Information Retrieval</span></div></div>
+        </div>
+      </div>
+      <div class="teach-note reveal d3">
+        <h4>Teaching &amp; Mentoring</h4>
+        <ul>
+          <li>Develops course materials including syllabi, lectures, assignments, and exams.</li>
+          <li>Supports students through office hours, email, and one-on-one guidance.</li>
+          <li>Provides academic and career advising to undergraduate and graduate students.</li>
+          <li>Mentors M.S. students in scholarly writing and research methodology.</li>
+          <li>Engages the broader academic community through outreach and mentoring initiatives.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROJECTS ═══════════ -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="eyebrow reveal">Projects</div>
+    <h2 class="sec-title reveal d1">Funded research projects</h2>
+    <p class="sec-sub reveal d2">Nationally funded projects (IITP &amp; the Ministry of Science and ICT, Korea) spanning on-device AI, smart agriculture, and blockchain-based IoT.</p>
+    <div class="proj-grid">
+      <div class="proj reveal d1">
+        <div class="proj-side"><span class="proj-role">Project Lead</span><span class="proj-period">2020 — 2024</span><span class="proj-fund">IITP · 2020-0-00959</span></div>
+        <div><h3>Fast Intelligence Analysis HW/SW Engine for On-Device AI in 5G</h3><p>Developed and managed the production of several computer-vision systems for surveillance — fire detection, contextual analysis, vehicle re-identification, image captioning, and pose estimation — optimized for on-device inference in 5G/IoT environments.</p><div class="proj-tags"><span class="proj-tag">Fire Detection</span><span class="proj-tag">Vehicle Re-ID</span><span class="proj-tag">Edge AI</span><span class="proj-tag">→ OFAN, LocateUAV</span></div></div>
+      </div>
+      <div class="proj reveal d2">
+        <div class="proj-side"><span class="proj-role contrib">Contributor</span><span class="proj-period">2022 — 2024</span><span class="proj-fund">MSIT · 2021-0-01188</span></div>
+        <div><h3>Non-Face-to-Face Companion Plant Sales Support System</h3><p>Contributed to a system providing a realistic remote plant-shopping experience, including deep-learning models for plant-disease detection. Co-authored multiple papers and mentored an M.S. student within the project.</p><div class="proj-tags"><span class="proj-tag">Plant Disease AI</span><span class="proj-tag">Vision Transformers</span><span class="proj-tag">→ Sensors, CSSE</span></div></div>
+      </div>
+      <div class="proj reveal d3">
+        <div class="proj-side"><span class="proj-role contrib">Contributor</span><span class="proj-period">2020 — 2024</span><span class="proj-fund">IITP · 2017-0-00325</span></div>
+        <div><h3>Blockchain-based IoT Reliability and Management System</h3><p>Analyzed blockchain privacy preservation for IoT applications, examining challenges and opportunities, and published multiple first-author articles in domestic conferences on blockchain-enabled IoT.</p><div class="proj-tags"><span class="proj-tag">Blockchain</span><span class="proj-tag">IoT Security</span><span class="proj-tag">Privacy</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section class="contact" id="contact">
+  <div class="contact-band reveal">
+    <div class="contact-inner">
+      <div>
+        <div class="contact-eyebrow">Contact</div>
+        <h2>Get in touch</h2>
+        <p>Open to research collaborations and prospective students interested in computer vision, efficient deep learning, and edge AI.</p>
+        <div class="cinfo">
+          <a href="mailto:dilshad.naqqash@gmail.com"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span> dilshad.naqqash@gmail.com</a>
+          <div><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span> Sejong University, Gwangjin-gu, Seoul, South Korea</div>
+        </div>
+      </div>
+      <div class="contact-links">
+        <a href="https://scholar.google.com/citations?user=-HJ5v7EAAAAJ&hl=en" target="_blank" rel="noopener" class="clink primary">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5h3.6V20h4.2v-6h4.4v6h4.2V9.5H20z"/></svg></span>
+          <div><b>Google Scholar</b><span>833 citations · h-index 14</span></div>
+        </a>
+        <a href="https://github.com/NaqqashDilshad" target="_blank" rel="noopener" class="clink">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></span>
+          <div><b>GitHub</b><span>NaqqashDilshad</span></div>
+        </a>
+        <a href="https://www.linkedin.com/in/naqqashdilshad/" target="_blank" rel="noopener" class="clink">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 17V10H6v7h2.34zM7.17 8.93a1.36 1.36 0 1 0 0-2.72 1.36 1.36 0 0 0 0 2.72zM18 17v-3.86c0-2.06-1.1-3.02-2.57-3.02-1.19 0-1.72.65-2.02 1.11V10H11.1c.03.66 0 7 0 7h2.31v-3.91c0-.21.01-.42.08-.57.18-.42.56-.85 1.21-.85.86 0 1.2.65 1.2 1.6V17H18z"/></svg></span>
+          <div><b>LinkedIn</b><span>in/naqqashdilshad</span></div>
+        </a>
+        <a href="https://twitter.com/NaqqashDilshad" target="_blank" rel="noopener" class="clink">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+          <div><b>X / Twitter</b><span>@NaqqashDilshad</span></div>
+        </a>
+        <a href="https://www.researchgate.net/profile/Naqqash-Dilshad-2" target="_blank" rel="noopener" class="clink">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8.7 15.3c-.9 0-1.6-.3-2.1-.9-.5-.6-.8-1.4-.8-2.5V9.2c0-1.1.3-1.9.8-2.5.5-.6 1.2-.9 2.1-.9.8 0 1.5.2 2 .7.5.5.7 1.1.8 1.9H10c0-.4-.2-.7-.4-.9-.2-.2-.5-.3-.9-.3-.4 0-.8.2-1 .5-.2.3-.3.8-.3 1.4v2.8c0 .6.1 1 .4 1.4.2.3.6.5 1 .5.4 0 .7-.1.9-.3.2-.2.4-.5.4-.9v-.7H8.7v-1.2h2.8v1.8c0 .8-.3 1.5-.8 1.9-.5.5-1.2.7-2 .7zm8.9-.2h-1.5l-1.9-3.6h-.9v3.6h-1.4V6h2.6c.9 0 1.6.2 2.1.7.5.4.7 1.1.7 1.9 0 .6-.1 1.1-.4 1.5-.3.4-.7.7-1.2.8l2.2 4.2z"/></svg></span>
+          <div><b>ResearchGate</b><span>Profile &amp; preprints</span></div>
+        </a>
+        <a href="https://sejong.elsevierpure.com/en/persons/naqqash-dilshad" target="_blank" rel="noopener" class="clink">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4 8 4v14M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01"/></svg></span>
+          <div><b>Sejong Pure</b><span>University profile</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">Dr. Naqqash Dilshad<span>Assistant Professor · Computer Science &amp; Engineering · Sejong University</span></div>
+    <div class="foot-meta">Computer Vision &amp; Deep Learning · Seoul, South Korea<br>© 2026 · Metrics &amp; publications from Google Scholar</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var nav = document.getElementById('nav'), progress = document.getElementById('progress');
+  function onScroll(){
+    var st = window.pageYOffset || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h>0 ? (st/h*100) : 0) + '%';
+    nav.classList.toggle('scrolled', st > 20);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  var toggle = document.getElementById('navToggle'), navLinks = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){ navLinks.classList.toggle('open'); });
+  navLinks.addEventListener('click', function(e){ if(e.target.tagName==='A') navLinks.classList.remove('open'); });
+
+  var revObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); revObs.unobserve(en.target); } });
+  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+  function countUp(el){
+    var target = parseFloat(el.getAttribute('data-target')), suffix = el.getAttribute('data-suffix') || '';
+    if(reduce){ el.textContent = target + suffix; return; }
+    var dur = 1600, start = null;
+    function step(ts){ if(!start) start = ts; var p = Math.min((ts-start)/dur, 1); var cur = Math.floor((1-Math.pow(1-p,3))*target); el.textContent = cur + (p>=1 ? suffix : ''); if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var statObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ countUp(en.target.querySelector('.stat-num')); statObs.unobserve(en.target); } });
+  }, {threshold:0.4});
+  document.querySelectorAll('.stat').forEach(function(el){ statObs.observe(el); });
+
+  // Order each group's publications newest-first (stable sort keeps citation order within a year)
+  document.querySelectorAll('.pub-list').forEach(function(list){
+    Array.prototype.slice.call(list.children).sort(function(a,b){
+      return (parseInt(b.querySelector('.pub-year').textContent,10)||0) - (parseInt(a.querySelector('.pub-year').textContent,10)||0);
+    }).forEach(function(it){ list.appendChild(it); });
+  });
+  var pubs = Array.prototype.slice.call(document.querySelectorAll('.pub'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.pub-group'));
+  var pubObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en,i){ if(en.isIntersecting){ var el=en.target; setTimeout(function(){ el.classList.add('in'); }, (i%6)*50); pubObs.unobserve(el); } });
+  }, {threshold:0.04});
+  pubs.forEach(function(p){ pubObs.observe(p); });
+
+  var searchInput = document.getElementById('pubSearch'), pubCount = document.getElementById('pubCount'), noResults = document.getElementById('noResults');
+  function applySearch(){
+    var q = (searchInput.value||'').trim().toLowerCase(), shown = 0;
+    pubs.forEach(function(p){
+      var hay = (p.getAttribute('data-s')||'') + ' ' + p.querySelector('.pub-title').textContent.toLowerCase();
+      if(!q || hay.indexOf(q) !== -1){ p.classList.remove('hide'); p.classList.add('in'); shown++; } else { p.classList.add('hide'); }
+    });
+    groups.forEach(function(g){ g.style.display = g.querySelectorAll('.pub:not(.hide)').length ? '' : 'none'; });
+    pubCount.innerHTML = q ? ('Showing <b>'+shown+'</b> of '+pubs.length) : 'Showing <b>all 40</b> publications';
+    noResults.classList.toggle('show', shown===0);
+  }
+  var st; searchInput.addEventListener('input', function(){ clearTimeout(st); st = setTimeout(applySearch, 90); });
+  document.getElementById('clearSearch').addEventListener('click', function(e){ e.preventDefault(); searchInput.value=''; applySearch(); });
+
+  var spyLinks = {};
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(function(a){ spyLinks[a.getAttribute('href').slice(1)] = a; });
+  var spyObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ Object.keys(spyLinks).forEach(function(k){ spyLinks[k].classList.remove('active'); }); if(spyLinks[en.target.id]) spyLinks[en.target.id].classList.add('active'); } });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  ['home','about','research','publications','teaching','projects','contact'].forEach(function(id){ var s=document.getElementById(id); if(s) spyObs.observe(s); });
+
+  if(!reduce && window.matchMedia('(pointer:fine)').matches){
+    document.querySelectorAll('[data-magnetic]').forEach(function(btn){
+      btn.addEventListener('mousemove', function(e){ var r=btn.getBoundingClientRect(); btn.style.transform='translate('+((e.clientX-r.left-r.width/2)*0.22)+'px,'+((e.clientY-r.top-r.height/2)*0.3)+'px)'; });
+      btn.addEventListener('mouseleave', function(){ btn.style.transform=''; });
+    });
+  }
+
+  var canvas = document.getElementById('net');
+  if(canvas && canvas.getContext){
+    var ctx = canvas.getContext('2d'), w,h,dpr,nodes=[],raf,mouse={x:-9999,y:-9999};
+    function size(){
+      dpr = Math.min(window.devicePixelRatio||1,2); w=canvas.offsetWidth; h=canvas.offsetHeight;
+      canvas.width=w*dpr; canvas.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      var COUNT = Math.max(26, Math.min(64, Math.round(w*h/19000))); nodes=[];
+      for(var i=0;i<COUNT;i++){ nodes.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*0.35,vy:(Math.random()-.5)*0.35,r:Math.random()*1.8+1.1}); }
+    }
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      for(var i=0;i<nodes.length;i++){ var n=nodes[i]; n.x+=n.vx; n.y+=n.vy; if(n.x<0||n.x>w)n.vx*=-1; if(n.y<0||n.y>h)n.vy*=-1;
+        var dxm=n.x-mouse.x,dym=n.y-mouse.y,dm=Math.sqrt(dxm*dxm+dym*dym); if(dm<120){ n.x+=dxm/dm*0.6; n.y+=dym/dm*0.6; } }
+      for(var a=0;a<nodes.length;a++){ for(var b=a+1;b<nodes.length;b++){ var dx=nodes[a].x-nodes[b].x,dy=nodes[a].y-nodes[b].y,dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<132){ ctx.strokeStyle='rgba(31,73,214,'+((1-dist/132)*0.34)+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(nodes[a].x,nodes[a].y); ctx.lineTo(nodes[b].x,nodes[b].y); ctx.stroke(); } } }
+      for(var k=0;k<nodes.length;k++){ var nn=nodes[k]; ctx.beginPath(); ctx.arc(nn.x,nn.y,nn.r,0,Math.PI*2); ctx.fillStyle=k%5===0?'rgba(169,119,42,0.55)':'rgba(31,73,214,0.45)'; ctx.fill(); }
+      raf = requestAnimationFrame(draw);
+    }
+    var heroEl = document.querySelector('.hero');
+    heroEl.addEventListener('mousemove', function(e){ var r=canvas.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; });
+    heroEl.addEventListener('mouseleave', function(){ mouse.x=-9999; mouse.y=-9999; });
+    window.addEventListener('resize', size); size();
+    if(reduce){ draw(); cancelAnimationFrame(raf); } else { draw(); }
+  }
+})();
+</script>
+</body>
+</html>
